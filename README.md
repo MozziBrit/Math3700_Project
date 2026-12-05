@@ -17,12 +17,6 @@ The dataset covers 21–25 December 2020 (Monday–Friday), 06:00–10:00 UTC+8,
 Xiamen, Fujian Province, China: 220 675 validated trip records, 14 071 electronic fences and
 2 849 243 GPS trajectory points, in WGS-84.
 
-**Terms of use** (as stated by the data provider):
-
-- Academic research and educational use only; commercial use is prohibited.
-- Analysis must stay at an aggregated level — no individual or household identification.
-- Any redistribution must keep the same CC BY-NC 4.0 terms.
-
 **The data is not committed to this repository.** `data/` is git-ignored (~115 MB); it is fetched
 from Zenodo instead:
 
