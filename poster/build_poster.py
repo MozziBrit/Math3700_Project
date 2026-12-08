@@ -317,27 +317,19 @@ rect(0, FY, W, H - FY, fill=NAVY)
 _, tf, p = text(ML, FY + 8, 300, 8)
 run(p, "REFERENCES", 10.5, PALEBLUE, True, spc="160")
 
-refs_l = [
+refs = [
     "[1]  Zou, H., Hastie, T. & Tibshirani, R. (2006). Sparse principal component analysis. J. Comput. Graph. Statist. 15(2), 265\u2013286.",
-    "[2]  Jolliffe, I. T., Trendafilov, N. T. & Uddin, M. (2003). A modified principal component technique based on the LASSO. J. Comput. Graph. Statist. 12(3), 531\u2013547.",
-    "[3]  Erichson, N. B., Zheng, P., Manohar, K., Brunton, S. L., Kutz, J. N. & Aravkin, A. Y. (2020). Sparse PCA via variable projection. SIAM J. Appl. Math. 80(2), 977\u20131002.",
-    "[4]  Breiman, L. (2001). Random forests. Machine Learning 45(1), 5\u201332.",
-]
-refs_r = [
+    "[2]  Erichson, N. B., Zheng, P., Manohar, K., Brunton, S. L., Kutz, J. N. & Aravkin, A. Y. (2020). Sparse PCA via variable projection. SIAM J. Appl. Math. 80(2), 977\u20131002.",
+    "[3]  Cai, J., Wen, Q., Chen, T., Xie, L., Yu, J. & Liu, Y. (2026). Comprehensive spatiotemporal dataset of shared bicycle operations in Xiamen China. Sci. Data 13, 217.",
+    "[4]  Lei, X. & Yang, J. (2025). Dispatching strategy of shared bicycles for morning peak tidal travel based on spatial distribution. Sustain. Futures.",
     "[5]  Moran, P. A. P. (1950). Notes on continuous stochastic phenomena. Biometrika 37(1\u20132), 17\u201323.",
-    "[6]  Pedregosa, F. et al. (2011). Scikit-learn: machine learning in Python. JMLR 12, 2825\u20132830.",
-    "[7]  Cai, J., Wen, Q., Chen, T., Xie, L., Yu, J. & Liu, Y. (2026). Comprehensive spatiotemporal dataset of shared bicycle operations in Xiamen China. Sci. Data 13, 217.",
-    "[8]  Lei, X. & Yang, J. (2025). Dispatching strategy of shared bicycles for morning peak tidal travel based on spatial distribution. Sustain. Futures.",
 ]
-for rx, block in ((ML, refs_l), (ML + 184, refs_r)):
-    _, tf, p = text(rx, FY + 18, 176, 68, spacing=1.06)
-    first = True
-    for s in block:
-        pp = tf.paragraphs[0] if first else tf.add_paragraph()
-        first = False
-        pp.line_spacing = 1.1
-        pp.space_after = Pt(3)
-        run(pp, s, 10.5, RGBColor(0xC3, 0xD3, 0xDE))
+_, tf, p = text(ML, FY + 22, 358, 66, spacing=1.05)
+for i, s in enumerate(refs):
+    pp = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+    pp.line_spacing = 1.05
+    pp.space_after = Pt(11)
+    run(pp, s, 11.5, RGBColor(0xC3, 0xD3, 0xDE))
 
 chip_x, chip_y, chip_w, chip_h = 400, FY + 15, 172, 27
 rect(chip_x, chip_y, chip_w, chip_h, fill=WHITE, shape=MSO_SHAPE.ROUNDED_RECTANGLE, adj=0.10)
