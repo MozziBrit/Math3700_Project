@@ -299,22 +299,24 @@ slide.shapes.add_picture(FIG + r"\f_dispatch.png", Mm(x), Mm(419), width=Mm(CW))
 _, tf, p = text(x, 556, CW, 14, spacing=1.03)
 run(p, "Fig. 6 \u2014 predicted probability of a top-30% cell; the 118.10\u2013118.15 corridor concentrates risk. Probabilities are in-sample, read as a ranking aid.", 12, GREY, False, True)
 
-y = section(x, 576, "9", "What this does not show")
-_, tf, p = text(x, y, CW, 56)
+y = section(x, 573, "9", "Conclusion and limitations")
+_, tf, p = text(x, y, CW, 30, spacing=1.06)
+run(p, "Sparsity costs no significant accuracy \u2014 within 0.024 of dense PCA for every learner \u2014 and it is the only basis whose axes are hours. The representation, not the learner, decides whether the model can be read.", 14.5, INK)
+
+_, tf, p = text(x, 620, 100, 7)
+run(p, "LIMITATIONS", 9.5, LGREY, True, spc="90")
+_, tf, p = text(x, 630, CW, 56)
 body(tf, [
     ("b", "The label is built from the same four hours as the features: this tests whether the representation carries information, not forecast skill on a new day."),
     ("b", "Features are fitted once, before cross-validation (mild optimism), and every learner keeps fixed defaults; nested CV with tuning is the fix."),
     ("b", "Five weekdays, one city, one season; no weather, events or dock capacity. Sparse PCA is non-convex, though ten seeds agree here."),
-], size=13, spacing=1.03, gap_after=2)
+], size=13, spacing=1.02, gap_after=2)
 
-bx, by, bw, bh = x, 648, CW, 56
+bx, by, bw, bh = x, 692, CW, 24
 rect(bx, by, bw, bh, fill=NAVY)
-_, tf, p = text(bx + 8, by + 8, bw - 15, bh - 14, spacing=1.1)
+_, tf, p = text(bx + 8, by, bw - 15, bh, spacing=1.05)
 tf.vertical_anchor = MSO_ANCHOR.MIDDLE
-run(p, "TAKEAWAY", 11, PALEBLUE, True, spc="140")
-p2 = para(tf); p2.line_spacing = 1.1
-p2.space_before = Pt(3)
-run(p2, "Across six learners, sparsity costs no significant accuracy \u2014 and it is the only basis whose axes are hours. The map then says the unit of rebalancing is the cell, not the district.", 14, WHITE)
+run(p, "Rebalancing is a cell-level, time-specific decision \u2014 not a district average.", 12.5, WHITE)
 
 # ================================================================== footer
 FY = 746
@@ -340,7 +342,7 @@ for i, s in enumerate(refs):
 chip_x, chip_y, chip_w, chip_h = 400, FY + 15, 172, 27
 rect(chip_x, chip_y, chip_w, chip_h, fill=WHITE, shape=MSO_SHAPE.ROUNDED_RECTANGLE, adj=0.10)
 _, tf, p = text(chip_x + 8, chip_y + 4.5, chip_w - 13, 7)
-run(p, "CODE, FIGURES, NOTEBOOKS", 9, GREY, True, spc="40")
+run(p, "CODE, FIGURES, POSTER", 9, GREY, True, spc="40")
 _, tf, p = text(chip_x + 8, chip_y + 13.5, chip_w - 13, 10, spacing=0.95)
 run(p, "github.com/MozziBrit/", 12, NAVY, True)
 p2 = para(tf); p2.line_spacing = 0.95
