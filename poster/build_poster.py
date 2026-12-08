@@ -94,47 +94,31 @@ def bullet(p, indent_mm=4.6, color=TEAL):
 
 
 # ------------------------------------------------------------------ header
-rect(0, 0, W, 101, fill=NAVY)
-rect(0, 101, W, 3, fill=AMBER)
+rect(0, 0, W, 146, fill=NAVY)
+rect(0, 146, W, 3, fill=AMBER)
 
-_, tf, p = text(ML, 15, 430, 12)
+_, tf, p = text(ML, 24, 430, 12)
 run(p, "MATHEMATICS  &  BIG DATA  \u00b7  COURSE PROJECT  \u00b7  POSTER SESSION", 11.5, PALEBLUE, True, spc="160")
 
-_, tf, p = text(ML, 27, 400, 30, spacing=0.98)
+_, tf, p = text(ML, 40, 400, 30, spacing=0.98)
 run(p, "Sparse PCA for Interpretable", 40, WHITE, True)
 p2 = para(tf); p2.line_spacing = 0.98
 run(p2, "Urban Mobility", 40, WHITE, True)
 
-_, tf, p = text(ML, 76, 430, 18)
+_, tf, p = text(ML, 92, 430, 18)
 run(p, "Four temporal modes \u2014 and a demand classifier \u2014 for Xiamen shared", 16.5, PALEBLUE)
 p2 = para(tf)
 run(p2, "bicycles at the weekday morning peak", 16.5, PALEBLUE)
 
-_, tf, p = text(350, 22, 222, 16, align=PP_ALIGN.RIGHT)
+_, tf, p = text(350, 30, 222, 16, align=PP_ALIGN.RIGHT)
 run(p, "Shimo Wang", 17.5, WHITE, True)
 run(p, "   \u00b7   ID 1306043", 14.5, PALEBLUE)
-_, tf, p = text(350, 37, 222, 14, align=PP_ALIGN.RIGHT)
+_, tf, p = text(350, 45, 222, 14, align=PP_ALIGN.RIGHT)
 run(p, "Wenzhou-Kean University", 14, PALEBLUE)
 _, tf, p = text(350, 50, 222, 14, align=PP_ALIGN.RIGHT)
 run(p, "wangshimo@kean.edu", 14, PALEBLUE)
 
-# ------------------------------------------------------------------ pipeline
-PY, PH = 117, 31
-steps = [("220,675\nunlock events", NAVY2), ("287 \u00d7 4\nhour-grid matrix", NAVY2),
-         ("sparse PCA\n\u03b1 = 0.01", TEAL), ("4 modes\n+ level axis", TEAL),
-         ("6 learners\n5-fold CV", NAVY), ("dispatch\npriority map", AMBER)]
-gap = 3.0
-sw = (W - ML - MR - gap * (len(steps) - 1)) / len(steps)
-for i, (label, col) in enumerate(steps):
-    shp = rect(ML + i * (sw + gap), PY, sw, PH, fill=col, shape=MSO_SHAPE.CHEVRON, adj=0.26)
-    tf = shp.text_frame
-    tf.word_wrap = False
-    tf.margin_left = Mm(7); tf.margin_right = Mm(2)
-    tf.margin_top = tf.margin_bottom = 0
-    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
-    p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER; p.line_spacing = 0.95
-    run(p, label, 12, WHITE, True, spc="20")
-
+# ------------------------------------------------------------------ flow line
 TOP = 165
 
 
