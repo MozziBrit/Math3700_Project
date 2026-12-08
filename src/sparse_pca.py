@@ -18,7 +18,7 @@ def scan_and_fit_sparse():
     
     results = []
     
-    for alpha in [0.001, 0.005, 0.01, 0.05, 0.1, 0.5]:
+    for alpha in [0.001, 0.005, 0.01, 0.02, 0.05, 0.1]:
         logging.info(f"Training SparsePCA with alpha={alpha}...")
         
         # n_jobs=-1 uses all CPU cores, random_state ensures reproducibility
@@ -30,17 +30,21 @@ def scan_and_fit_sparse():
         non_zero_counts = (np.abs(components) > LOADING_EPS).sum(axis=1)
         mean_non_zero = non_zero_counts.mean()
         
-        # Calculate explained variance manually (SparsePCA doesn't have this built-in)
-        # Project X onto components and calculate variance
+        # Fidelity of the two-component embedding.
+        # Sparse components are not orthogonal, so per-component variance shares
+        # cannot be added up (that metric is biased and non-monotone in alpha).
+        # Reconstruction R2 is well defined for any basis:
+        #   R2 = 1 - ||X - Z2 B2^T||^2 / ||X - mean||^2
         X_transformed = spca.transform(X)
-        var_explained = np.var(X_transformed, axis=0)
-        var_ratio = var_explained / np.var(X, axis=0).sum()
-        total_var = sum(var_ratio)
-        
+        X_two = X_transformed[:, :2] @ components[:2]
+        ss_res = float(((X - X_two) ** 2).sum())
+        ss_tot = float(((X - X.mean(axis=0)) ** 2).sum())
+        recon_r2 = 1.0 - ss_res / ss_tot
+
         results.append({
             'alpha': alpha,
             'mean_non_zero': mean_non_zero,
-            'total_var_explained': total_var
+            'recon_r2_two_components': recon_r2
         })
         
         # Save individual model

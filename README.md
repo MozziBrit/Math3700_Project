@@ -61,7 +61,7 @@ data/STATION.csv        # electronic fence polygons
 | `src/data_loader.py` | Loads orders and fences, rebuilds timestamps, filters by hour and bounding box |
 | `src/spatial_match.py` | Snaps each trip to a 0.005° grid cell (≈500 m) → `matched_orders.parquet` |
 | `src/matrix_builder.py` | Builds the grid × hour matrix, filters low-traffic cells, z-scores columns |
-| `src/sparse_pca.py` | Scans `alpha` values for Sparse PCA: sparsity vs. explained variance |
+| `src/sparse_pca.py` | Scans `alpha` for Sparse PCA: sparsity vs. two-component reconstruction R² |
 | `src/baseline_pca.py` | Dense PCA baseline (4 components) on the same matrix |
 | `src/interpret.py` | Names each sparse component after the hours that dominate its loadings |
 | `src/visualize.py` | Demand distribution, loadings heatmap, mode maps, ML comparison charts |
@@ -102,6 +102,12 @@ resolve paths against the project root.
 
 With `alpha = 0.01`, 7 of the 16 loadings are exactly zero and every remaining component points at a
 single hour; the dense solution has 16 non-zero loadings and no component can be named.
+
+`alpha` is chosen on the reconstruction error of the **two-component** embedding
+(`R² = 1 − ‖X − Z₂B₂ᵀ‖² / ‖X − X̄‖²`), not on summed variance shares: sparse components are not
+orthogonal, so per-component variance shares do not add up and give a non-monotone curve.
+At `alpha = 0.01` two components still reconstruct 88 % of the four-hour profile; by `alpha = 0.05`
+the value drops to 50 %, because every component has collapsed onto a single hour.
 
 | Component | Dense loading (6/7/8/9 h) | Sparse loading (6/7/8/9 h) | Named after |
 | --- | --- | --- | --- |

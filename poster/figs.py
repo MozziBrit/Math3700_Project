@@ -2,6 +2,7 @@
 """Poster figures generated at final printed size (1 pt here = 1 pt on A1 paper)."""
 import json, os
 import numpy as np
+import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -99,10 +100,10 @@ def fig_loadings():
 
 
 def fig_alpha():
-    s = json.load(open(r"C:\Users\86189\Documents\deepseek-harness\default-workspace\poster_build\stats.json"))["sweep"]
-    a = [r["alpha"] for r in s]
-    nz = [r["nz"] for r in s]
-    r2 = [0.9285, 0.9149, 0.8809, 0.7645, 0.5000, 0.5000]
+    df = pd.read_csv(OUT + r"\alpha_scan.csv")
+    a = df["alpha"].tolist()
+    nz = df["mean_non_zero"].tolist()
+    r2 = df["recon_r2_two_components"].tolist()
     fig, ax1 = plt.subplots(figsize=(172 * MM, 88 * MM))
     ax1.plot(a, nz, "-o", color=TEAL, lw=2.6, ms=8, zorder=5, clip_on=False)
     ax1.set_xscale("log")

@@ -185,12 +185,12 @@ _, tf, p = text(x, 380, CW, 8)
 run(p, "Fig. 1 \u2014 share of morning trips by start hour", 12, GREY, False, True)
 
 y = section(x, 394, "3", "Sparse PCA")
-slide.shapes.add_picture(FIG + r"\f_formula.png", Mm(x), Mm(417), width=Mm(CW))
-_, tf, p = text(x, 446, CW, 50)
+slide.shapes.add_picture(FIG + r"\f_formula.png", Mm(x), Mm(416), width=Mm(CW))
+_, tf, p = text(x, 450, CW, 52)
 body(tf, [
     ("b", "\u03b1 = 0 is dense PCA; large \u03b1 leaves one hour per component and the multivariate shape is lost."),
-    ("b", "\u03b1 = 0.01 sits at the knee (Fig. 2): 2.25 non-zero loadings per component, 88% of the 2-D profile retained."),
-    ("b", "Baseline: dense PCA, same matrix, same four components. Solver: scikit-learn SparsePCA; ten seeds give identical loadings."),
+    ("b", "\u03b1 = 0.01 sits at the knee (Fig. 2): 2.25 non-zero loadings per component, and two components still reconstruct 88% of the profile."),
+    ("b", "Solver: scikit-learn SparsePCA \u2014 L1 on the scores, unit-norm components; ten seeds give identical loadings."),
 ], size=15.5, spacing=1.05, gap_after=2.5)
 
 y = section(x, 508, "4", "How much sparsity?")
