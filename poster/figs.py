@@ -3,6 +3,7 @@
 import json, os
 import numpy as np
 import pandas as pd
+from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -12,8 +13,9 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import cross_val_predict
 from sklearn.metrics import confusion_matrix
 
-OUT = r"C:\Users\86189\Desktop\math_project\outputs"
-FIG = r"C:\Users\86189\Documents\deepseek-harness\default-workspace\poster_build\figs"
+OUT = str(Path(os.environ.get("MATH_PROJECT", Path(__file__).resolve().parent.parent)) / "outputs")
+FIG = str(Path(__file__).resolve().parent / "figures")
+os.makedirs(FIG, exist_ok=True)
 os.makedirs(FIG, exist_ok=True)
 RS = 42
 HOURS = [6, 7, 8, 9]

@@ -56,6 +56,9 @@ python figs.py && python fig_formula.py && python fig_ml2.py
 python build_poster.py
 ```
 
+脚本里**没有绝对路径**：它们以自身位置为准，向上找到仓库根目录读 `outputs/`，图写进
+`poster/figures/`。换机器、换目录都能直接跑（需要 `MATH_PROJECT` 时才设环境变量覆盖项目根）。
+
 `figs.py` / `fig_ml2.py` 里所有 figsize 就是最终打印尺寸（例如 172 mm 宽），
 图里的字号 = 纸上的字号，所以改图不要改缩放。
 

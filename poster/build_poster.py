@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 """Build the A1 portrait poster as an editable PPTX (594 x 841 mm). v2 - cursor flow."""
+import os
+from pathlib import Path
 from pptx import Presentation
 from pptx.util import Mm, Pt
 from pptx.dml.color import RGBColor
@@ -8,9 +10,13 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.oxml.ns import qn
 from lxml import etree
 
-BASE = r"C:\Users\86189\Documents\deepseek-harness\default-workspace\poster_build"
-FIG = BASE + r"\figs"
-OUT = BASE + r"\poster_sparse_pca_xiamen.pptx"
+HERE = Path(__file__).resolve().parent
+PROJ = Path(os.environ.get("MATH_PROJECT", HERE.parent))
+FIG = HERE / "figures"
+FIG.mkdir(parents=True, exist_ok=True)
+FIG = str(FIG)
+OUT = str(HERE / "poster_sparse_pca_xiamen.pptx")
+
 
 W, H = 594, 841
 ML, MR = 22, 22

@@ -1,11 +1,18 @@
 # -*- coding: utf-8 -*-
 """Render the sparse-PCA objective as a crisp PNG (matplotlib mathtext)."""
+import os
+from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 plt.rcParams["mathtext.fontset"] = "dejavusans"
-FIG = r"C:\Users\86189\Documents\deepseek-harness\default-workspace\poster_build\figs"
+HERE = Path(__file__).resolve().parent
+PROJ = Path(os.environ.get("MATH_PROJECT", HERE.parent))
+FIG = HERE / "figures"
+FIG.mkdir(parents=True, exist_ok=True)
+FIG = str(FIG)
+
 
 fig = plt.figure(figsize=(172 / 25.4, 30 / 25.4))
 fig.text(0.5, 0.68,
