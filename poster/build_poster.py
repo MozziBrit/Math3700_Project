@@ -300,19 +300,19 @@ _, tf, p = text(x, 553, CW, 14, spacing=1.03)
 run(p, "Fig. 6 \u2014 predicted probability of a top-30% cell. The dashed box (118.10\u2013118.15) concentrates risk; probabilities are in-sample, read as a ranking aid.", 12, GREY, False, True)
 
 y = section(x, 578, "9", "Conclusion and limitations")
-_, tf, p = text(x, y, CW, 36, spacing=1.06)
-run(p, "Sparsity costs no significant accuracy (0.952 vs 0.954 raw), and the sparse basis is the only one whose axes are hours. On that basis the classifier reaches 97.2% \u2014 8 errors in 287 cells \u2014 which is what turns the map into something a crew can act on.", 14.5, INK)
+_, tf, p = text(x, y, CW, 40, spacing=1.06)
+run(p, "The sparse basis costs no significant accuracy (0.952 vs 0.954 raw) and is the only one whose axes are hours. On it, the classifier catches 81 of 86 high-demand cells (97.2% overall), and all eight errors sit within 26 departures of the 172 cut \u2014 it fails at the boundary, not on a different kind of cell.", 14.5, INK)
 
-_, tf, p = text(x, 632, 100, 7)
+_, tf, p = text(x, 640, 100, 7)
 run(p, "LIMITATIONS", 9.5, LGREY, True, spc="90")
-_, tf, p = text(x, 641, CW, 56)
+_, tf, p = text(x, 649, CW, 52)
 body(tf, [
     ("b", "The label is built from the same four hours as the features: this tests whether the representation carries information, not forecast skill on a new day."),
     ("b", "Features are fitted once, before cross-validation (mild optimism), and every learner keeps fixed defaults; nested CV with tuning is the fix."),
     ("b", "Five weekdays, one city, one season; no weather, events or dock capacity. Sparse PCA is non-convex, though ten seeds agree here."),
 ], size=13, spacing=1.02, gap_after=2)
 
-bx, by, bw, bh = x, 696, CW, 24
+bx, by, bw, bh = x, 702, CW, 24
 rect(bx, by, bw, bh, fill=NAVY)
 _, tf, p = text(bx + 8, by, bw - 15, bh, spacing=1.05)
 tf.vertical_anchor = MSO_ANCHOR.MIDDLE
