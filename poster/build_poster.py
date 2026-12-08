@@ -295,9 +295,9 @@ body(tf, [
 y = section(x, 380, "8", "From score to route")
 _, tf, p = text(x, y, CW, 26, spacing=1.04)
 run(p, "The ranking uses only the four hourly counts an operator already collects: crews take the top cells of each mode before its peak \u2014 a dispatch list, not a forecast.", 13.5, BODY)
-slide.shapes.add_picture(FIG + r"\f_dispatch.png", Mm(x), Mm(424), width=Mm(CW))
-_, tf, p = text(x, 561, CW, 14, spacing=1.03)
-run(p, "Fig. 6 \u2014 predicted probability of a top-30% cell; the 118.10\u2013118.15 corridor concentrates risk. Probabilities are in-sample, read as a ranking aid.", 12, GREY, False, True)
+slide.shapes.add_picture(FIG + r"\f_dispatch.png", Mm(x), Mm(421), width=Mm(CW))
+_, tf, p = text(x, 553, CW, 14, spacing=1.03)
+run(p, "Fig. 6 \u2014 predicted probability of a top-30% cell. The dashed box (118.10\u2013118.15) concentrates risk; probabilities are in-sample, read as a ranking aid.", 12, GREY, False, True)
 
 y = section(x, 578, "9", "Conclusion and limitations")
 _, tf, p = text(x, y, CW, 30, spacing=1.06)

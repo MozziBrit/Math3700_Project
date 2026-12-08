@@ -165,21 +165,29 @@ def fig_dispatch():
     clf = RandomForestClassifier(random_state=RS, n_estimators=100, max_depth=5).fit(Z4, y)
     p = clf.predict_proba(Z4)[:, 1]
 
-    fig, ax = plt.subplots(figsize=(172 * MM, 134 * MM))
+    fig, ax = plt.subplots(figsize=(172 * MM, 128 * MM))
     o = np.argsort(p)
     sc = ax.scatter(lng[o], lat[o], s=size[o], c=p[o], cmap="RdYlBu_r", vmin=0, vmax=1,
                     alpha=.95, linewidths=.7, edgecolors="white")
-    cb = fig.colorbar(sc, ax=ax, orientation="horizontal", fraction=.05, pad=.06, aspect=34)
+    cb = fig.colorbar(sc, ax=ax, orientation="horizontal", fraction=.05, pad=.062, aspect=34)
     cb.set_label("predicted probability of top-30% demand", fontsize=10, labelpad=3)
     cb.ax.tick_params(labelsize=9.5, length=2)
     cb.outline.set_visible(False)
+
+    # Highlight the corridor the caption refers to, so the claim is visible.
+    from matplotlib.patches import Rectangle
+    corridor = Rectangle((118.099, 24.468), 0.052, 0.074, fill=False,
+                         edgecolor="#2C5668", linewidth=1.1, linestyle=(0, (3, 3)),
+                         alpha=0.75, zorder=6)
+    ax.add_patch(corridor)
+
     ax.set_xlim(*XLIM); ax.set_ylim(*YLIM)
-    ax.set_xlabel("longitude", fontsize=11); ax.set_ylabel("latitude", fontsize=11)
+    ax.set_ylabel("latitude", fontsize=11)
     ax.tick_params(labelsize=10)
     ax.grid(color="#EEF2F5", lw=.8); ax.set_axisbelow(True)
     for s in ax.spines.values():
         s.set_visible(False)
-    fig.subplots_adjust(left=0.105, right=0.965, top=0.99, bottom=0.175)
+    fig.subplots_adjust(left=0.105, right=0.965, top=0.99, bottom=0.155)
     fig.savefig(f"{FIG}/f_dispatch.png", dpi=400)
     plt.close(fig)
 
