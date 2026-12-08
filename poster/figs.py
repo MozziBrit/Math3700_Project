@@ -159,56 +159,6 @@ def fig_map():
     plt.close(fig)
 
 
-def fig_ml():
-    y = (tot >= np.percentile(tot, 70)).astype(int)
-    sp4 = SparsePCA(n_components=4, alpha=0.01, random_state=RS, n_jobs=1).fit(X).transform(X)
-    clf = RandomForestClassifier(random_state=RS, n_estimators=100, max_depth=5)
-    yp = cross_val_predict(clf, sp4, y, cv=5)
-    cm = confusion_matrix(y, yp)
-
-    fig, axes = plt.subplots(1, 2, figsize=(172 * MM, 86 * MM),
-                             gridspec_kw={"width_ratios": [1.6, 1]})
-    ax = axes[0]
-    labels = ["raw profile\n(4 hours)", "dense PCA\n(4 PCs)", "sparse PCA\n(4 modes)"]
-    vals = [0.954, 0.935, 0.952]
-    bars = ax.barh(labels, vals, color=["#C6D1D9", "#C6D1D9", TEAL], height=.52)
-    for b, v in zip(bars, vals):
-        ax.text(v + .015, b.get_y() + b.get_height() / 2, f"{v:.3f}", va="center",
-                fontsize=14, fontweight="bold", color=INK)
-    ax.set_xlim(0, 1.16); ax.set_xticks([0, .5, 1.])
-    ax.set_xticklabels(["0", "0.5", "1.0"], fontsize=10.5)
-    ax.tick_params(axis="y", labelsize=11, length=0, pad=2)
-    ax.tick_params(axis="x", length=2)
-    ax.invert_yaxis()
-    ax.set_title("F1 on high-demand grids", fontsize=12.5, fontweight="bold", loc="left", pad=9)
-    ax.set_xlabel("5-fold CV F1", fontsize=10.5, labelpad=2)
-    ax.spines["left"].set_visible(False)
-    ax.spines["bottom"].set_color("#C9D3DB")
-
-    ax = axes[1]
-    cmap = LinearSegmentedColormap.from_list("b", ["#FFFFFF", "#5E93BE", "#0B2E45"])
-    ax.imshow(cm, cmap=cmap, aspect="auto")
-    for i in range(2):
-        for j in range(2):
-            v = cm[i, j]
-            ax.text(j, i, str(v), ha="center", va="center", fontsize=16,
-                    fontweight="bold", color="white" if v > 120 else INK)
-    ax.set_xticks([0, 1]); ax.set_yticks([0, 1])
-    ax.set_xticklabels(["normal", "high"], fontsize=11)
-    ax.set_yticklabels(["normal", "high"], fontsize=11)
-    ax.set_title("confusion matrix", fontsize=12.5, fontweight="bold", loc="left", pad=9)
-    ax.tick_params(length=0)
-    for s in ax.spines.values():
-        s.set_visible(False)
-    ax.set_xticks(np.arange(-.5, 2, 1), minor=True)
-    ax.set_yticks(np.arange(-.5, 2, 1), minor=True)
-    ax.grid(which="minor", color="white", linewidth=3)
-    ax.set_box_aspect(0.85)
-    fig.subplots_adjust(left=0.155, right=0.985, top=0.82, bottom=0.16, wspace=0.42)
-    fig.savefig(f"{FIG}/f_ml.png", dpi=400)
-    plt.close(fig)
-
-
 def fig_dispatch():
     Z4 = sp.transform(X)
     y = (tot >= np.percentile(tot, 70)).astype(int)
@@ -234,5 +184,5 @@ def fig_dispatch():
     plt.close(fig)
 
 
-for f in (fig_hourly, fig_loadings, fig_alpha, fig_map, fig_ml, fig_dispatch):
+for f in (fig_hourly, fig_loadings, fig_alpha, fig_map, fig_dispatch):
     f(); print("ok", f.__name__)
