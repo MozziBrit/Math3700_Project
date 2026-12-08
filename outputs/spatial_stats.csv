@@ -1,0 +1,7 @@
+statistic,variable,value,null_mean,null_sd,p_value
+Moran's I,demand (trips/day),0.2557,-0.0036,0.0341,0.0002
+Moran's I,PC1 level,0.2689,-0.0031,0.0352,0.0002
+Moran's I,PC2 early-bird,0.1685,-0.0028,0.0351,0.0002
+Moran's I,PC3 late-morning,0.3548,-0.0034,0.0358,0.0002
+Moran's I,PC4 commuter,0.2796,-0.0031,0.0345,0.0002
+join count (same mode),PC2-PC4 labels,0.4395,0.4218,0.0159,0.1464
