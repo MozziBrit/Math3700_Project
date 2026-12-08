@@ -164,8 +164,10 @@ neighbourhood.
 
 ## Requirements
 
-Python 3.11+ with `pandas`, `numpy`, `geopandas`, `shapely`, `scikit-learn`, `matplotlib`,
-`seaborn`, `pyarrow` (parquet), `openpyxl` (Excel input) and `requests`.
+Python 3.11+ with `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `seaborn`, `pyarrow`
+(parquet), `openpyxl` (Excel input) and `requests`. `geopandas` + `shapely` are needed only for
+`data_loader.load_fences` (fence polygons); the order pipeline, the models and the figures run
+without them.
 
 ## Outputs
 

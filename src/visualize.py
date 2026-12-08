@@ -116,5 +116,104 @@ def run_predictive_model():
     logging.info("Saved ML performance charts to outputs/figures.")
     logging.info("Predictive modeling task finished.")
 
+
+def plot_analysis_figures():
+    """Demand distribution, loadings heatmap, mode map and alpha trade-off.
+
+    These four figures are the ones the README shows. Each is regenerated from
+    the current artefacts so that every file in outputs/figures has a producer.
+    """
+    data = np.load(OUTPUT_DIR / "X_standardized.npz", allow_pickle=True)
+    X_std, X_raw, fence_ids = data["X"], data["raw_X"], data["fence_ids"]
+    dense = np.load(OUTPUT_DIR / "dense_pca.npz")
+    sparse = np.load(OUTPUT_DIR / "spca_alpha_0.01.npz")
+
+    fig_dir = OUTPUT_DIR / "figures"
+    fig_dir.mkdir(exist_ok=True)
+    hours = list(HOURS)
+    total = X_raw.sum(axis=1)
+
+    # ---------------------------------------------------------- demand distribution
+    plt.figure(figsize=(8, 5))
+    plt.hist(total, bins=30, color="#2A7F8F", edgecolor="white")
+    plt.axvline(np.percentile(total, 70), color="#A63D4A", linestyle="--",
+                linewidth=1.6, label="top-30 % cut")
+    plt.xlabel("departures per cell per weekday")
+    plt.ylabel("grid cells")
+    plt.title(f"Morning demand across {len(total)} grid cells", fontsize=14)
+    plt.legend(frameon=False)
+    plt.tight_layout()
+    plt.savefig(fig_dir / "demand_distribution_bar.png", dpi=300)
+    plt.close()
+
+    # ---------------------------------------------------------- loadings heatmap
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))
+    for ax, M, title in [
+        (axes[0], dense["components"], "Dense PCA loadings"),
+        (axes[1], sparse["components"], "Sparse PCA loadings (alpha = 0.01)"),
+    ]:
+        ax.imshow(M, cmap="RdBu_r", vmin=-1, vmax=1, aspect="auto")
+        for i in range(M.shape[0]):
+            for j in range(M.shape[1]):
+                ax.text(j, i, f"{M[i, j]:.2f}", ha="center", va="center", fontsize=9)
+        ax.set_xticks(range(len(hours)))
+        ax.set_xticklabels([f"{h}:00" for h in hours])
+        ax.set_yticks(range(M.shape[0]))
+        ax.set_yticklabels([f"PC{i + 1}" for i in range(M.shape[0])])
+        ax.set_title(title, fontsize=12)
+    fig.tight_layout()
+    fig.savefig(fig_dir / "loadings_heatmap.png", dpi=300)
+    plt.close(fig)
+
+    # ---------------------------------------------------------- mode map
+    spca = SparsePCA(
+        n_components=N_COMPONENTS, alpha=0.01, random_state=RANDOM_STATE
+    ).fit(X_std)
+    scores = spca.transform(X_std)
+    modes = np.abs(scores[:, 1:]).argmax(axis=1) + 2
+
+    grid = 0.005  # degrees, same grid as src/spatial_match.py
+    gx = np.array([int(f.split("_")[0]) for f in fence_ids])
+    gy = np.array([int(f.split("_")[1]) for f in fence_ids])
+    lng, lat = (gx + 0.5) * grid, (gy + 0.5) * grid
+
+    labels = {2: "PC2 early-bird (6 h)", 3: "PC3 late-morning (9 h)", 4: "PC4 commuter (8 h)"}
+    colours = {2: "#1f6fb2", 3: "#d9822b", 4: "#2c8c7a"}
+    plt.figure(figsize=(9, 8))
+    for k in (2, 3, 4):
+        m = modes == k
+        plt.scatter(lng[m], lat[m], s=20 + 100 * total[m] / total.max(),
+                    color=colours[k], alpha=0.9, edgecolors="white", linewidths=0.5,
+                    label=f"{labels[k]} - {m.sum()} cells")
+    plt.xlabel("longitude"); plt.ylabel("latitude")
+    plt.title("Dominant temporal mode per grid cell", fontsize=14)
+    plt.legend(frameon=False, fontsize=9)
+    plt.grid(color="0.92")
+    plt.gca().set_aspect(1 / np.cos(np.deg2rad(24.5)))
+    plt.tight_layout()
+    plt.savefig(fig_dir / "grid_modes_map.png", dpi=300)
+    plt.close()
+
+    # ---------------------------------------------------------- alpha trade-off
+    scan = pd.read_csv(OUTPUT_DIR / "alpha_scan.csv")
+    fig, ax1 = plt.subplots(figsize=(8, 5))
+    ax1.plot(scan["alpha"], scan["mean_non_zero"], "-o", color="#2A7F8F",
+             lw=2, ms=6, label="non-zero loadings per PC")
+    ax1.set_xscale("log")
+    ax1.set_xlabel("sparsity penalty alpha")
+    ax1.set_ylabel("non-zero loadings per PC", color="#2A7F8F")
+    ax2 = ax1.twinx()
+    ax2.plot(scan["alpha"], scan["recon_r2_two_components"], "--s", color="#D9822B",
+             lw=2, ms=6, label="2-component reconstruction R2")
+    ax2.set_ylabel("2-component reconstruction R2", color="#D9822B")
+    ax1.set_title("Sparsity against fidelity", fontsize=14)
+    fig.tight_layout()
+    fig.savefig(fig_dir / "alpha_scan_tradeoff.png", dpi=300)
+    plt.close(fig)
+
+    logging.info("Saved demand, loadings, mode-map and alpha-scan figures.")
+
+
 if __name__ == "__main__":
     run_predictive_model()
+    plot_analysis_figures()

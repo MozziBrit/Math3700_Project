@@ -39,6 +39,7 @@ STAGES = [
     ("dense_pca", "baseline_pca", "run_dense_pca", "outputs/dense_pca.npz"),
     ("interpret", "interpret", "interpret_loadings", "outputs/component_names.csv"),
     ("visualize", "visualize", "run_predictive_model", "outputs/figures/ml_*.png"),
+    ("figures", "visualize", "plot_analysis_figures", "outputs/figures/{demand,loadings,modes,alpha}*.png"),
     ("predictive", "predictive_model", "plot_dispatch_priority_map", "outputs/figures/dispatch_priority_map.png"),
     ("importance", "predictive_model", "report_feature_importance", "outputs/feature_importance.csv"),
     ("model_comparison", "model_comparison", "main", "outputs/model_comparison.csv"),

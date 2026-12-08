@@ -1,6 +1,4 @@
 import pandas as pd
-import geopandas as gpd
-from shapely.geometry import Polygon
 import ast
 import logging
 import sys
@@ -79,7 +77,15 @@ def load_orders(filepath=ORDER_FILE):
     return df
 
 def load_fences(filepath=FENCE_FILE):
-    """Load and parse the electronic fence data."""
+    """Load and parse the electronic fence data.
+
+    geopandas/shapely are imported here rather than at module level: the order
+    pipeline (load_orders) does not need them, so the analysis can run on a
+    machine without the geospatial stack.
+    """
+    import geopandas as gpd
+    from shapely.geometry import Polygon
+
     logging.info("Loading fence data...")
     
     try:

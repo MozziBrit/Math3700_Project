@@ -9,8 +9,7 @@
 | `preview_A1.png` | 预览图（2480×3511 px），发微信 / 给老师看用 |
 | `figures/` | 海报用的 7 张图，400–500 dpi，报告里可直接引用 |
 | `build_poster.py` | 重新生成 pptx（尺寸、坐标、文案都在里面） |
-| `figs.py` / `fig_formula.py` / `fig_ml2.py` | 重新生成数据图 / 公式图 / 第 7 节对照图 |
-| `stats.json` | `figs.py` 画 α 曲线时用的输入 |
+| `figs.py` / `fig_formula.py` / `fig_ml2.py` | 重新生成数据图 / 公式图 / 第 7 节对照图（α 曲线直接读 `outputs/alpha_scan.csv`） |
 
 数据图来自仓库根目录的 `outputs/`：`model_comparison.csv`、`spatial_stats.csv` 等由
 `python run_pipeline.py --only model_comparison spatial_stats` 生成。
