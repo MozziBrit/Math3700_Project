@@ -106,9 +106,9 @@ p2 = para(tf); p2.line_spacing = 0.98
 run(p2, "Urban Mobility", 40, WHITE, True)
 
 _, tf, p = text(ML, 92, 430, 18)
-run(p, "Four temporal modes \u2014 and a demand classifier \u2014 for Xiamen shared", 16.5, PALEBLUE)
+run(p, "A level axis, three timing modes \u2014 and a demand classifier \u2014 for", 16.5, PALEBLUE)
 p2 = para(tf)
-run(p2, "bicycles at the weekday morning peak", 16.5, PALEBLUE)
+run(p2, "Xiamen shared bicycles at the weekday morning peak", 16.5, PALEBLUE)
 
 _, tf, p = text(350, 30, 222, 16, align=PP_ALIGN.RIGHT)
 run(p, "Shimo Wang", 17.5, WHITE, True)
@@ -165,7 +165,7 @@ def qblock(qy, tag, head, detail):
 
 
 qblock(187, "Q1", "Interpretation \u2014 can the profile be read?",
-       "Dense PCA: 16 of 16 loadings non-zero, no component can be named. Sparse PCA: 7 of 16 are exactly zero, so each component points at one hour.")
+       "Dense PCA: 16 of 16 loadings non-zero, no component can be named. Sparse PCA: 7 of 16 are exactly zero; PC2\u2013PC4 each load on one hour, PC1 becomes the level axis.")
 qblock(226, "Q2", "Use \u2014 does it survive into decisions?",
        "The two decisions an operator actually makes: flag high-demand cells (\u00a77) and rank where to dispatch (\u00a78).")
 
@@ -196,7 +196,7 @@ body(tf, [
 y = section(x, 508, "4", "How much sparsity?")
 slide.shapes.add_picture(FIG + r"\f_alpha.png", Mm(x), Mm(530), width=Mm(CW))
 _, tf, p = text(x, 620, CW, 14, spacing=1.02)
-run(p, "Fig. 2 \u2014 sparsity against fidelity: beyond \u03b1 \u2248 0.02 each component collapses onto a single hour.", 12, GREY, False, True)
+run(p, "Fig. 2 \u2014 sparsity against fidelity: between \u03b1 = 0.02 and 0.05 every component collapses onto one hour.", 12, GREY, False, True)
 
 bx, by, bw, bh = x, 640, CW, 56
 rect(bx, by, bw, bh, fill=PALE)
@@ -212,7 +212,7 @@ x = CX[1]
 y = section(x, TOP, "5", "Four nameable modes")
 slide.shapes.add_picture(FIG + r"\f_loadings.png", Mm(x), Mm(y + 1), width=Mm(CW))
 _, tf, p = text(x, 277, CW, 20, spacing=1.04)
-run(p, "Fig. 3 \u2014 the same four components, dense (left) and sparse (right). Seven of sixteen loadings are exactly zero and every remaining component points at one hour.", 12, GREY, False, True)
+run(p, "Fig. 3 \u2014 the same four components, dense (left) and sparse (right). Seven of sixteen loadings are exactly zero; PC2\u2013PC4 each point at one hour and PC1 becomes the level axis.", 12, GREY, False, True)
 
 TY = 300
 cols = [x, x + 50, x + 115, x + 143]

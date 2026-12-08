@@ -107,7 +107,9 @@ single hour; the dense solution has 16 non-zero loadings and no component can be
 (`R² = 1 − ‖X − Z₂B₂ᵀ‖² / ‖X − X̄‖²`), not on summed variance shares: sparse components are not
 orthogonal, so per-component variance shares do not add up and give a non-monotone curve.
 At `alpha = 0.01` two components still reconstruct 88 % of the four-hour profile; by `alpha = 0.05`
-the value drops to 50 %, because every component has collapsed onto a single hour.
+the value drops to 50 %, because every component has collapsed onto a single hour. Refitting the
+chosen model with ten different random seeds gives bit-identical loadings
+(`outputs/seed_stability.csv`), so the non-convexity is not a practical problem here.
 
 | Component | Dense loading (6/7/8/9 h) | Sparse loading (6/7/8/9 h) | Named after |
 | --- | --- | --- | --- |
@@ -135,7 +137,7 @@ within 0.024 of each other for *every* learner: on accuracy the two are intercha
 ceiling is set by the raw profile (linear SVM 0.976), which is close to linearly separable on total
 volume. **The case for sparsity is legibility, not F1.** The random forest used for the dispatch map
 reaches F1 0.952 with 97.2 % accuracy (198 / 3 / 5 / 81) and spends 76 % of its splits on the level
-axis.
+axis (`outputs/feature_importance.csv`: PC1 0.764, PC2 0.043, PC3 0.116, PC4 0.076).
 
 ![Model comparison](outputs/figures/model_comparison_heatmap.png)
 

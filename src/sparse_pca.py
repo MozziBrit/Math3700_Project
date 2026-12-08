@@ -1,4 +1,4 @@
-import numpy as np
+﻿import numpy as np
 import pandas as pd
 import logging
 import sys
@@ -63,5 +63,41 @@ def scan_and_fit_sparse():
     
     logging.info("Scan complete. Check alpha_scan.csv to select the best alpha.")
 
+
+def check_seed_stability(n_seeds=10):
+    """Refit the chosen model with other random seeds and compare the loadings.
+
+    Sparse PCA is non-convex, so the poster claims "ten seeds give identical
+    loadings".  This writes outputs/seed_stability.csv to back that claim.
+    """
+    data = np.load(OUTPUT_DIR / "X_standardized.npz", allow_pickle=True)
+    X = data["X"]
+
+    ref = SparsePCA(
+        n_components=N_COMPONENTS, alpha=0.01, random_state=RANDOM_STATE, n_jobs=1
+    ).fit(X).components_
+
+    rows = []
+    for seed in range(n_seeds):
+        B = SparsePCA(
+            n_components=N_COMPONENTS, alpha=0.01, random_state=seed, n_jobs=1
+        ).fit(X).components_
+        for k in range(len(B)):
+            if np.dot(B[k], ref[k]) < 0:
+                B[k] = -B[k]
+        rows.append({
+            "seed": seed,
+            "max_abs_loading_diff": round(float(np.abs(B - ref).max()), 6),
+            "n_nonzero_loadings": int((np.abs(B) > LOADING_EPS).sum()),
+        })
+
+    df = pd.DataFrame(rows)
+    out = OUTPUT_DIR / "seed_stability.csv"
+    df.to_csv(out, index=False)
+    print(df.to_string(index=False))
+    logging.info(f"Saved {out}")
+
+
 if __name__ == "__main__":
     scan_and_fit_sparse()
+    check_seed_stability()

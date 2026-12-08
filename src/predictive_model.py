@@ -2,9 +2,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.model_selection import cross_val_score, cross_val_predict
-from sklearn.decomposition import PCA, SparsePCA
-from sklearn.metrics import f1_score, confusion_matrix, classification_report
+from sklearn.decomposition import SparsePCA
 import logging
 import sys
 from pathlib import Path
@@ -14,64 +12,7 @@ from config import *
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
-def run_predictive_model():
-    logging.info("Starting Future Work: Predictive Modeling...")
-    
-    # 1. Load Data
-    data = np.load(OUTPUT_DIR / "X_standardized.npz", allow_pickle=True)
-    X_raw = data['raw_X'] # Shape: (287, 4)
-    X_std = data['X']
-    
-    # 2. Create Target: High Demand Grids (Top 30%)
-    total_demand = np.sum(X_raw, axis=1)
-    threshold = np.percentile(total_demand, 70)
-    y = (total_demand >= threshold).astype(int)
-    logging.info(f"Target distribution: {np.bincount(y)} (0: Normal, 1: High)")
-    
-    # 3. Initialize Model
-    clf = RandomForestClassifier(random_state=RANDOM_STATE, n_estimators=100, max_depth=5)
-    
-    # 4. Evaluate Feature Sets (F1-Score)
-    # Method A: Raw Features
-    score_raw = cross_val_score(clf, X_std, y, cv=5, scoring='f1').mean()
-    
-    # Method B: Dense PCA
-    pca = PCA(n_components=2, random_state=RANDOM_STATE)
-    X_pca = pca.fit_transform(X_std)
-    score_pca = cross_val_score(clf, X_pca, y, cv=5, scoring='f1').mean()
-    
-    # Method C: Sparse PCA (Alpha=0.01)
-    spca = SparsePCA(n_components=2, alpha=0.01, random_state=RANDOM_STATE)
-    X_spca = spca.fit_transform(X_std)
-    score_spca = cross_val_score(clf, X_spca, y, cv=5, scoring='f1').mean()
-    
-    # 5. Output 1: Performance Comparison
-    print("\n" + "="*50)
-    print("Model Performance (F1-Score):")
-    print(f"Raw Features (4D)   : {score_raw:.4f}")
-    print(f"Dense PCA (2D)      : {score_pca:.4f}")
-    print(f"Sparse PCA (2D)     : {score_spca:.4f}")
-    print("="*50)
-    
-    # 6. Output 2: Confusion Matrix & Report (Using Sparse PCA features)
-    clf.fit(X_spca, y)
-    y_pred = cross_val_predict(clf, X_spca, y, cv=5)
-    
-    print("\nClassification Report (Sparse PCA Features):")
-    print(classification_report(y, y_pred, target_names=["Normal", "High Demand"]))
-    
-    print("Confusion Matrix:")
-    print(confusion_matrix(y, y_pred))
-    print("="*50)
-
-if __name__ == "__main__":
-    run_predictive_model()
-
-
 # ------------Predict the probability of vehicle shortage in the grid-----------
-
-sys.path.append(str(Path(__file__).resolve().parent.parent))
-from config import *
 
 def plot_dispatch_priority_map():
     """Plot 5: Dispatch Priority Map based on ML prediction probability."""
@@ -87,8 +28,10 @@ def plot_dispatch_priority_map():
     total_demand = np.sum(X_raw, axis=1)
     y = (total_demand >= np.percentile(total_demand, 70)).astype(int)
     
-    # Train SPCA to obtain features
-    spca = SparsePCA(n_components=2, alpha=0.01, random_state=RANDOM_STATE)
+    # Train SPCA to obtain features (four modes, as everywhere else in the analysis)
+    spca = SparsePCA(
+        n_components=N_COMPONENTS, alpha=0.01, random_state=RANDOM_STATE
+    )
     X_spca = spca.fit_transform(X_std)
     
     # Train the random forest (using the full dataset)
@@ -137,5 +80,39 @@ def plot_dispatch_priority_map():
     plt.close()
     logging.info(f"Saved dispatch priority map to {priority_path}")
 
+
+def report_feature_importance():
+    """Where does the forest spend its splits? (PC1 is the level axis.)
+
+    Writes outputs/feature_importance.csv so the claim on the poster ("76 % of
+    the splits fall on the level axis") is reproducible.
+    """
+    data = np.load(OUTPUT_DIR / "X_standardized.npz", allow_pickle=True)
+    X_raw, X_std = data["raw_X"], data["X"]
+
+    total = np.sum(X_raw, axis=1)
+    y = (total >= np.percentile(total, 70)).astype(int)
+
+    Z = SparsePCA(
+        n_components=N_COMPONENTS, alpha=0.01, random_state=RANDOM_STATE
+    ).fit_transform(X_std)
+    clf = RandomForestClassifier(
+        random_state=RANDOM_STATE, n_estimators=100, max_depth=5
+    ).fit(Z, y)
+
+    importance = clf.feature_importances_
+    df = pd.DataFrame({
+        "component": [f"PC{i + 1}" for i in range(len(importance))],
+        "importance": np.round(importance, 4),
+    })
+    out = OUTPUT_DIR / "feature_importance.csv"
+    df.to_csv(out, index=False)
+
+    print(df.to_string(index=False))
+    logging.info(f"PC1 (level axis) share of splits: {importance[0]:.3f}")
+    logging.info(f"Saved {out}")
+
+
 if __name__ == "__main__":
     plot_dispatch_priority_map()
+    report_feature_importance()

@@ -35,10 +35,12 @@ STAGES = [
     ("spatial_match", "spatial_match", "match_orders_to_grid", "outputs/matched_orders.parquet"),
     ("matrix", "matrix_builder", "build_matrix", "outputs/X_standardized.npz"),
     ("sparse_pca", "sparse_pca", "scan_and_fit_sparse", "outputs/spca_alpha_*.npz"),
+    ("seed_check", "sparse_pca", "check_seed_stability", "outputs/seed_stability.csv"),
     ("dense_pca", "baseline_pca", "run_dense_pca", "outputs/dense_pca.npz"),
     ("interpret", "interpret", "interpret_loadings", "outputs/component_names.csv"),
     ("visualize", "visualize", "run_predictive_model", "outputs/figures/ml_*.png"),
     ("predictive", "predictive_model", "plot_dispatch_priority_map", "outputs/figures/dispatch_priority_map.png"),
+    ("importance", "predictive_model", "report_feature_importance", "outputs/feature_importance.csv"),
     ("model_comparison", "model_comparison", "main", "outputs/model_comparison.csv"),
     ("spatial_stats", "spatial_stats", "main", "outputs/spatial_stats.csv"),
 ]

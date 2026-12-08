@@ -33,9 +33,11 @@ def run_predictive_model():
     # 3. Initialize Model
     clf = RandomForestClassifier(random_state=RANDOM_STATE, n_estimators=100, max_depth=5)
     
-    # 4. Generate Feature Sets
-    X_pca = PCA(n_components=2, random_state=RANDOM_STATE).fit_transform(X_std)
-    X_spca = SparsePCA(n_components=2, alpha=0.01, random_state=RANDOM_STATE).fit_transform(X_std)
+    # 4. Generate Feature Sets (four components, matching the analysis everywhere else)
+    X_pca = PCA(n_components=N_COMPONENTS, random_state=RANDOM_STATE).fit_transform(X_std)
+    X_spca = SparsePCA(
+        n_components=N_COMPONENTS, alpha=0.01, random_state=RANDOM_STATE
+    ).fit_transform(X_std)
     
     # 5. Evaluate via Cross-Validation (F1-Score)
     score_raw = cross_val_score(clf, X_std, y, cv=5, scoring='f1').mean()
@@ -51,8 +53,8 @@ def run_predictive_model():
     print(f"{'Feature Type':<25} | {'Dimensions':<10} | {'F1-Score':<10}")
     print("-" * 50)
     print(f"{'Raw Dense Features':<25} | {'4D':<10} | {score_raw:.4f}")
-    print(f"{'Standard PCA Features':<25} | {'2D':<10} | {score_pca:.4f}")
-    print(f"{'Sparse PCA Features (Ours)':<25} | {'2D':<10} | {score_spca:.4f}")
+    print(f"{'Standard PCA Features':<25} | {'4 PCs':<10} | {score_pca:.4f}")
+    print(f"{'Sparse PCA Features (Ours)':<25} | {'4 modes':<10} | {score_spca:.4f}")
     print("="*50 + "\n")
     
     # 6. Get Predictions for Confusion Matrix (using Sparse PCA)
@@ -79,7 +81,7 @@ def run_predictive_model():
     
     # Plot 1: Bar Chart (Model Performance)
     plt.figure(figsize=(8, 5))
-    models = ['Raw Dense\n(4D)', 'Dense PCA\n(2D)', 'Sparse PCA\n(2D, Ours)']
+    models = ['Raw Dense\n(4D)', 'Dense PCA\n(4 PCs)', 'Sparse PCA\n(4 modes)']
     scores = [score_raw, score_pca, score_spca]
     colors = ['#a0a0a0', '#a0a0a0', '#1f77b4'] 
     
