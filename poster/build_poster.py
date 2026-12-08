@@ -23,8 +23,8 @@ ML, MR = 22, 22
 CW = 172
 CX = [22, 211, 400]
 
-NAVY = RGBColor(0x0E, 0x22, 0x33)
-NAVY2 = RGBColor(0x16, 0x35, 0x4A)
+NAVY = RGBColor(0x2C, 0x56, 0x68)
+NAVY2 = RGBColor(0x3A, 0x6B, 0x7E)
 TEAL = RGBColor(0x2A, 0x7F, 0x8F)
 AMBER = RGBColor(0xD9, 0x82, 0x2B)
 INK = RGBColor(0x14, 0x24, 0x30)
@@ -293,19 +293,19 @@ body(tf, [
 ], size=14.5, spacing=1.04, gap_after=3)
 
 y = section(x, 380, "8", "From score to route")
-_, tf, p = text(x, y, CW, 20, spacing=1.04)
-run(p, "The forest ranks cells by P(high demand); the mode label says which hour. Used together: rebalance the top-ranked cells of each mode before its peak.", 13.5, BODY)
-slide.shapes.add_picture(FIG + r"\f_dispatch.png", Mm(x), Mm(419), width=Mm(CW))
-_, tf, p = text(x, 556, CW, 14, spacing=1.03)
+_, tf, p = text(x, y, CW, 26, spacing=1.04)
+run(p, "The ranking uses only the four hourly counts an operator already collects: crews take the top cells of each mode before its peak \u2014 a dispatch list, not a forecast.", 13.5, BODY)
+slide.shapes.add_picture(FIG + r"\f_dispatch.png", Mm(x), Mm(424), width=Mm(CW))
+_, tf, p = text(x, 561, CW, 14, spacing=1.03)
 run(p, "Fig. 6 \u2014 predicted probability of a top-30% cell; the 118.10\u2013118.15 corridor concentrates risk. Probabilities are in-sample, read as a ranking aid.", 12, GREY, False, True)
 
-y = section(x, 573, "9", "Conclusion and limitations")
+y = section(x, 578, "9", "Conclusion and limitations")
 _, tf, p = text(x, y, CW, 30, spacing=1.06)
 run(p, "Sparsity costs no significant accuracy \u2014 within 0.024 of dense PCA for every learner \u2014 and it is the only basis whose axes are hours. The representation, not the learner, decides whether the model can be read.", 14.5, INK)
 
-_, tf, p = text(x, 620, 100, 7)
+_, tf, p = text(x, 623, 100, 7)
 run(p, "LIMITATIONS", 9.5, LGREY, True, spc="90")
-_, tf, p = text(x, 630, CW, 56)
+_, tf, p = text(x, 632, CW, 56)
 body(tf, [
     ("b", "The label is built from the same four hours as the features: this tests whether the representation carries information, not forecast skill on a new day."),
     ("b", "Features are fitted once, before cross-validation (mild optimism), and every learner keeps fixed defaults; nested CV with tuning is the fix."),

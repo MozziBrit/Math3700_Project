@@ -55,7 +55,7 @@ gs = fig.add_gridspec(1, 2, width_ratios=[1.95, 1], wspace=0.30,
 
 # ---------------------------------------------------------------- heatmap
 ax = fig.add_subplot(gs[0, 0])
-cmap = LinearSegmentedColormap.from_list("t", ["#EEF3F6", "#A8C7D0", "#4E93A3", "#2A7F8F", "#0B2C3A"])
+cmap = LinearSegmentedColormap.from_list("t", ["#EFF4F6", "#AAC8D1", "#6FA6B4", "#2A7F8F", "#356B7C"])
 im = ax.imshow(f1.values, cmap=cmap, vmin=0.74, vmax=1.0, aspect="auto")
 for i in range(f1.shape[0]):
     for j in range(f1.shape[1]):
@@ -74,7 +74,7 @@ ax.set_title("F1 by representation and learner", fontsize=11, fontweight="bold",
 
 # ---------------------------------------------------------------- confusion matrix
 ax2 = fig.add_subplot(gs[0, 1])
-cmap2 = LinearSegmentedColormap.from_list("b", ["#FFFFFF", "#5E93BE", "#0B2E45"])
+cmap2 = LinearSegmentedColormap.from_list("b", ["#FFFFFF", "#7FAAC9", "#2C5668"])
 ax2.imshow(cm, cmap=cmap2, aspect="auto")
 for i in range(2):
     for j in range(2):
