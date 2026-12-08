@@ -122,7 +122,7 @@ run(p, "wangshimo@kean.edu", 14, PALEBLUE)
 PY, PH = 117, 31
 steps = [("220,675\nunlock events", NAVY2), ("287 \u00d7 4\nhour-grid matrix", NAVY2),
          ("sparse PCA\n\u03b1 = 0.01", TEAL), ("4 modes\n+ level axis", TEAL),
-         ("random forest\n5-fold CV", NAVY), ("dispatch\npriority map", AMBER)]
+         ("6 learners\n5-fold CV", NAVY), ("dispatch\npriority map", AMBER)]
 gap = 3.0
 sw = (W - ML - MR - gap * (len(steps) - 1)) / len(steps)
 for i, (label, col) in enumerate(steps):
@@ -303,11 +303,13 @@ body(tf, [
 ], size=14.5, spacing=1.04, gap_after=3)
 
 y = section(x, 380, "8", "From score to route")
-slide.shapes.add_picture(FIG + r"\f_dispatch.png", Mm(x), Mm(y), width=Mm(CW))
-_, tf, p = text(x, 538, CW, 14, spacing=1.03)
+_, tf, p = text(x, y, CW, 20, spacing=1.04)
+run(p, "The forest ranks cells by P(high demand); the mode label says which hour. Used together: rebalance the top-ranked cells of each mode before its peak.", 13.5, BODY)
+slide.shapes.add_picture(FIG + r"\f_dispatch.png", Mm(x), Mm(419), width=Mm(CW))
+_, tf, p = text(x, 556, CW, 14, spacing=1.03)
 run(p, "Fig. 6 \u2014 predicted probability of a top-30% cell; the 118.10\u2013118.15 corridor concentrates risk. Probabilities are in-sample, read as a ranking aid.", 12, GREY, False, True)
 
-y = section(x, 564, "9", "What this does not show")
+y = section(x, 576, "9", "What this does not show")
 _, tf, p = text(x, y, CW, 56)
 body(tf, [
     ("b", "The label is built from the same four hours as the features: this tests whether the representation carries information, not forecast skill on a new day."),
@@ -340,7 +342,8 @@ refs_l = [
 refs_r = [
     "[5]  Moran, P. A. P. (1950). Notes on continuous stochastic phenomena. Biometrika 37(1\u20132), 17\u201323.",
     "[6]  Pedregosa, F. et al. (2011). Scikit-learn: machine learning in Python. JMLR 12, 2825\u20132830.",
-    "[7]  Xiamen shared bicycle dataset (order and fence data). Zenodo, 2025. doi:10.5281/zenodo.17415891",
+    "[7]  Cai, J., Wen, Q., Chen, T., Xie, L., Yu, J. & Liu, Y. (2026). Comprehensive spatiotemporal dataset of shared bicycle operations in Xiamen China. Sci. Data 13, 217.",
+    "[8]  Lei, X. & Yang, J. (2025). Dispatching strategy of shared bicycles for morning peak tidal travel based on spatial distribution. Sustain. Futures.",
 ]
 for rx, block in ((ML, refs_l), (ML + 184, refs_r)):
     _, tf, p = text(rx, FY + 18, 176, 68, spacing=1.06)

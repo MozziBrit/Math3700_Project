@@ -226,7 +226,7 @@ def fig_dispatch():
     ax.grid(color="#EEF2F5", lw=.8); ax.set_axisbelow(True)
     for s in ax.spines.values():
         s.set_visible(False)
-    fig.subplots_adjust(left=0.105, right=0.99, top=0.99, bottom=0.175)
+    fig.subplots_adjust(left=0.105, right=0.965, top=0.99, bottom=0.175)
     fig.savefig(f"{FIG}/f_dispatch.png", dpi=400)
     plt.close(fig)
 
