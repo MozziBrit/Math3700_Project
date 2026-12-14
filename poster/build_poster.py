@@ -178,7 +178,7 @@ y = section(x, 242, "2", "Data and design")
 _, tf, p = text(x, y, CW, 52)
 body(tf, [
     ("b", "Xiamen orders + geofences (Zenodo, 2025); five weekdays, 06:00\u201310:00."),
-    ("b", "220,675 unlock events on a 500 m grid \u2192 287 cells \u00d7 4 hourly counts (<20 trips dropped)."),
+    ("b", "220,675 unlock events \u2192 500 m grid, 450 cells; 287 kept (\u226520 trips/day) \u00d7 4 hourly counts."),
     ("b", "Hour columns z-scored.  n = 287, p = 4 \u2014 interpretation, not compression."),
 ], size=16.5, spacing=1.06, gap_after=3)
 
