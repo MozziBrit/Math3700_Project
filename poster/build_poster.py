@@ -371,19 +371,16 @@ for i, s in enumerate(refs):
     pp.space_after = Pt(11)
     run(pp, s, 11.5, RGBColor(0xC3, 0xD3, 0xDE))
 
-chip_x, chip_y, chip_w, chip_h = 400, FY + 15, 172, 27
-rect(chip_x, chip_y, chip_w, chip_h, fill=WHITE, shape=MSO_SHAPE.ROUNDED_RECTANGLE, adj=0.10)
-_, tf, p = text(chip_x + 8, chip_y + 4.5, chip_w - 13, 7)
-run(p, "CODE, FIGURES, POSTER", 9, GREY, True, spc="40")
-_, tf, p = text(chip_x + 8, chip_y + 13.5, chip_w - 13, 10, spacing=0.95)
-run(p, "github.com/MozziBrit/", 12, NAVY, True)
-p2 = para(tf); p2.line_spacing = 0.95
-run(p2, "Math3700_Project", 12, NAVY, True)
+_, tf, p = text(400, FY + 8, 172, 8)
+run(p, "CODE, FIGURES, POSTER", 10.5, PALEBLUE, True, spc="160")
 
-_, tf, p = text(400, FY + 47, 172, 24, spacing=1.15)
-run(p, "Data: doi.org/10.5281/zenodo.17415891", 9, RGBColor(0xC3, 0xD3, 0xDE))
+_, tf, p = text(400, FY + 19, 172, 12, spacing=1.0)
+run(p, "github.com/MozziBrit/Math3700_Project", 15, WHITE, True)
+
+_, tf, p = text(400, FY + 36, 172, 24, spacing=1.15)
+run(p, "Data: doi.org/10.5281/zenodo.17415891", 10, RGBColor(0xC3, 0xD3, 0xDE))
 p2 = para(tf)
-run(p2, "Python 3.13 \u00b7 scikit-learn 1.7 \u00b7 NumPy 2.3", 9, RGBColor(0x8F, 0xAA, 0xBC))
+run(p2, "Python 3.13 \u00b7 scikit-learn 1.7 \u00b7 NumPy 2.3", 10, RGBColor(0x8F, 0xAA, 0xBC))
 
 prs.save(OUT)
 print("saved", OUT)
