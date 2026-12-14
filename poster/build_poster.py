@@ -198,7 +198,7 @@ body(tf, [
 y = section(x, 480, "4", "How much sparsity?")
 slide.shapes.add_picture(FIG + r"\f_alpha.png", Mm(x), Mm(502), width=Mm(CW))
 _, tf, p = text(x, 624, CW, 14, spacing=1.02)
-run(p, "Fig. 2 \u2014 sparsity against fidelity: between \u03b1 = 0.02 and 0.05 every component collapses onto one hour.", 12, GREY, False, True)
+run(p, "Fig. 2 \u2014 sparsity against fidelity: teal = mean non-zero loadings per component (left axis), orange = R\u00b2 of the two-component reconstruction (right axis). By \u03b1 = 0.05 every component is a single hour.", 12, GREY, False, True)
 
 bx, by, bw, bh = x, 640, CW, 56
 rect(bx, by, bw, bh, fill=PALE)
@@ -214,7 +214,7 @@ x = CX[1]
 y = section(x, TOP, "5", "Four nameable modes")
 slide.shapes.add_picture(FIG + r"\f_loadings.png", Mm(x), Mm(y + 1), width=Mm(CW))
 _, tf, p = text(x, 277, CW, 20, spacing=1.04)
-run(p, "Fig. 3 \u2014 the same four components, dense (left) and sparse (right). Seven of sixteen loadings are exactly zero; PC2\u2013PC4 peak on 06:00, 09:00 and 08:00 (PC3/PC4 keep a 07:00 dip), and PC1 becomes the level axis.", 12, GREY, False, True)
+run(p, "Fig. 3 \u2014 dense (left) vs sparse (right); each cell = one loading (red +, blue \u2212, white = 0). Seven of sixteen are exactly zero; PC2\u2013PC4 peak on 06:00, 09:00 and 08:00 (PC3/PC4 keep a 07:00 dip); PC1 becomes the level axis.", 12, GREY, False, True)
 
 TY = 300
 cols = [x, x + 50, x + 115, x + 143]
@@ -249,7 +249,7 @@ run(p, "Cells assigned to the dominant of PC2\u2013PC4; trips/day = mean over ce
 y = section(x, 374, "6", "Where the modes sit")
 slide.shapes.add_picture(FIG + r"\f_map.png", Mm(x), Mm(y + 1), width=Mm(CW))
 _, tf, p = text(x, 546, CW, 9)
-run(p, "Fig. 4 \u2014 dominant mode per cell; dot area \u221d mean daily departures.", 12, GREY, False, True)
+run(p, "Fig. 4 \u2014 colour = dominant mode (one of PC2\u2013PC4); dot area \u221d mean daily departures.", 12, GREY, False, True)
 
 bx, by, bw, bh = x, 558, CW, 68
 rect(bx, by, bw, bh, fill=PALE)
