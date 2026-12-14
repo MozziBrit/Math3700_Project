@@ -171,7 +171,7 @@ def qblock(qy, tag, head, detail=""):
         run(p, detail, 14, BODY)
 
 
-qblock(190, "Q1", "Can sparse PCA interpret the data where dense PCA cannot?")
+qblock(190, "Q1", "Can sparse PCA name its modes where dense PCA cannot?")
 qblock(216, "Q2", "Can it output a dispatch distribution to support decisions?")
 
 y = section(x, 242, "2", "Data and design")
@@ -325,11 +325,11 @@ body(tf, [
 y = section(x, 578, "9", "Conclusion and limitations")
 _, tf, p = text(x, y, CW, 40, spacing=1.06)
 run(p, "Q1 \u2014 Interpretability. ", 14.5, NAVY, True)
-run(p, "Dense PCA keeps all 16 loadings non-zero, so no component can be named. At \u03b1 = 0.01, 7 of 16 are exactly zero and the four components read as a level axis plus three hour-peaked modes; two components reconstruct 88% of the profile.", 14.5, INK)
+run(p, "Dense PCA keeps all 16 loadings non-zero, so no component can be named. At \u03b1 = 0.01, 7 of 16 are exactly zero and the four components read as a level axis plus three hour-peaked modes; two components reconstruct 88% of the profile. So yes: sparse loadings are nameable, dense ones are not.", 14.5, INK)
 
 _, tf, p = text(x, 630, CW, 40, spacing=1.06)
 run(p, "Q2 \u2014 Dispatch. ", 14.5, NAVY, True)
-run(p, "Six learners on three representations, one 5-fold split: sparse matches dense within 0.024 F1 \u2014 the raw profile is the ceiling (0.976). On the sparse basis the classifier catches 81 of 86 high-demand cells (97.2%), with all eight errors within 26 departures of the 172 cut. Its probability map ranks cells so the top cells of each mode can be rebalanced before the peak.", 14.5, INK)
+run(p, "Six learners, three representations, one 5-fold split: sparse matches dense within 0.024 F1, and the raw profile is the ceiling (0.976). On the sparse basis the classifier catches 81 of 86 high-demand cells (97.2%), all eight errors within 26 departures of the 172 cut. Its probability map ranks cells for rebalancing before each mode\u2019s peak. So yes: four hourly counts become a dispatch distribution.", 14.5, INK)
 
 _, tf, p = text(x, 670, 100, 7)
 run(p, "LIMITATIONS", 9.5, LGREY, True, spc="90")
