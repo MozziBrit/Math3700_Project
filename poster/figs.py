@@ -51,7 +51,7 @@ size = 30 + 190 * (tot / tot.max())
 
 
 def fig_hourly():
-    fig, ax = plt.subplots(figsize=(172 * MM, 34 * MM))
+    fig, ax = plt.subplots(figsize=(172 * MM, 42 * MM))
     vals, share = raw.mean(0), raw.sum(0) / raw.sum() * 100
     bars = ax.bar([str(h) for h in HOURS], vals, width=0.6,
                   color=[LIGHT, "#A9BECB", TEAL, "#A9BECB"])
@@ -106,7 +106,7 @@ def fig_alpha():
     a = df["alpha"].tolist()
     nz = df["mean_non_zero"].tolist()
     r2 = df["recon_r2_two_components"].tolist()
-    fig, ax1 = plt.subplots(figsize=(172 * MM, 88 * MM))
+    fig, ax1 = plt.subplots(figsize=(172 * MM, 118 * MM))
     ax1.plot(a, nz, "-o", color=TEAL, lw=2.6, ms=8, zorder=5, clip_on=False)
     ax1.set_xscale("log")
     ax1.set_xlabel("sparsity penalty  $\\alpha$", fontsize=12)

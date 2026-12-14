@@ -157,28 +157,24 @@ def body(tf, items, size=17.5, spacing=1.1, gap_after=5):
 
 # ================================================================== COLUMN 1
 x = CX[0]
-y = section(x, TOP, "1", "Two questions, two tests")
+y = section(x, TOP, "1", "Two questions")
 
 
-def qblock(qy, tag, head, detail):
+def qblock(qy, tag, head, detail=""):
     rect(x, qy, 13, 13, fill=TEAL, shape=MSO_SHAPE.ROUNDED_RECTANGLE, adj=0.18)
     _, tf, p = text(x, qy + 2.7, 13, 8, align=PP_ALIGN.CENTER)
     run(p, tag, 9.5, WHITE, True)
     _, tf, p = text(x + 17, qy - 1.2, CW - 17, 10)
     run(p, head, 16.5, NAVY, True)
-    _, tf, p = text(x + 17, qy + 8.6, CW - 17, 24, spacing=1.08)
-    run(p, detail, 14, BODY)
+    if detail:
+        _, tf, p = text(x + 17, qy + 8.6, CW - 17, 24, spacing=1.08)
+        run(p, detail, 14, BODY)
 
 
-qblock(187, "Q1", "Interpretability \u2014 can the profile be read?",
-       "Dense PCA: 16 of 16 loadings non-zero, no component can be named. Sparse PCA: 7 of 16 are exactly zero; each of PC2\u2013PC4 peaks at one hour (06:00, 09:00, 08:00), PC1 becomes the level axis.")
-qblock(226, "Q2", "Applicability \u2014 can it predict and dispatch?",
-       "Same four modes: predict the high-demand cells (Fig. 5), then rank them for rebalancing (Fig. 6).")
+qblock(190, "Q1", "Interpretability \u2014 can the profile be read?")
+qblock(216, "Q2", "Applicability \u2014 can it predict and dispatch?")
 
-_, tf, p = text(x, 258, CW, 20, spacing=1.05)
-run(p, "Same 287 cells, same 5-fold split, same label \u2014 only the representation changes.", 12.5, GREY, False, True)
-
-y = section(x, 276, "2", "Data and design")
+y = section(x, 242, "2", "Data and design")
 _, tf, p = text(x, y, CW, 52)
 body(tf, [
     ("b", "Xiamen orders + geofences (Zenodo, 2025); five weekdays, 06:00\u201310:00."),
@@ -186,22 +182,22 @@ body(tf, [
     ("b", "Hour columns z-scored.  n = 287, p = 4 \u2014 interpretation, not compression."),
 ], size=16.5, spacing=1.06, gap_after=3)
 
-slide.shapes.add_picture(FIG + r"\f_hourly.png", Mm(x), Mm(344), width=Mm(CW))
-_, tf, p = text(x, 380, CW, 8)
+slide.shapes.add_picture(FIG + r"\f_hourly.png", Mm(x), Mm(310), width=Mm(CW))
+_, tf, p = text(x, 354, CW, 8)
 run(p, "Fig. 1 \u2014 share of morning trips by start hour", 12, GREY, False, True)
 
-y = section(x, 394, "3", "Sparse PCA")
-slide.shapes.add_picture(FIG + r"\f_formula.png", Mm(x), Mm(416), width=Mm(CW))
-_, tf, p = text(x, 450, CW, 52)
+y = section(x, 366, "3", "Sparse PCA")
+slide.shapes.add_picture(FIG + r"\f_formula.png", Mm(x), Mm(389), width=Mm(CW))
+_, tf, p = text(x, 422, CW, 52)
 body(tf, [
     ("b", "\u03b1 = 0 is dense PCA; large \u03b1 leaves one hour per component and the multivariate shape is lost."),
     ("b", "\u03b1 = 0.01 sits at the knee (Fig. 2): 2.25 non-zero loadings per component, and two components still reconstruct 88% of the profile."),
     ("b", "Solver: scikit-learn SparsePCA \u2014 L1 on the scores, unit-norm components; ten seeds give identical loadings."),
 ], size=15.5, spacing=1.05, gap_after=2.5)
 
-y = section(x, 508, "4", "How much sparsity?")
-slide.shapes.add_picture(FIG + r"\f_alpha.png", Mm(x), Mm(530), width=Mm(CW))
-_, tf, p = text(x, 620, CW, 14, spacing=1.02)
+y = section(x, 480, "4", "How much sparsity?")
+slide.shapes.add_picture(FIG + r"\f_alpha.png", Mm(x), Mm(502), width=Mm(CW))
+_, tf, p = text(x, 624, CW, 14, spacing=1.02)
 run(p, "Fig. 2 \u2014 sparsity against fidelity: between \u03b1 = 0.02 and 0.05 every component collapses onto one hour.", 12, GREY, False, True)
 
 bx, by, bw, bh = x, 640, CW, 56
