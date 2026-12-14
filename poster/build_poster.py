@@ -192,7 +192,7 @@ _, tf, p = text(x, 422, CW, 52)
 body(tf, [
     ("b", "\u03b1 = 0 is dense PCA; large \u03b1 leaves one hour per component and the multivariate shape is lost."),
     ("b", "\u03b1 = 0.01 sits at the knee (Fig. 2): 2.25 non-zero loadings per component, and two components still reconstruct 88% of the profile."),
-    ("b", "Solver: scikit-learn SparsePCA \u2014 L1 on the scores, unit-norm components; ten seeds give identical loadings."),
+    ("b", "Solver: scikit-learn SparsePCA \u2014 L1 on the loadings, unit-norm components; ten seeds give identical loadings."),
 ], size=15.5, spacing=1.05, gap_after=2.5)
 
 y = section(x, 480, "4", "How much sparsity?")
@@ -207,7 +207,7 @@ _, tf, p = text(bx + 7, by + 7, bw - 13, bh - 12, spacing=1.1)
 tf.vertical_anchor = MSO_ANCHOR.MIDDLE
 run(p, "One axis for size, three for shape.", 15, NAVY, True)
 p2 = para(tf); p2.line_spacing = 1.1
-run(p2, "PC1 loads positively on every hour, so it ranks the level of demand. PC2\u2013PC4 are contrasts between hours, so they describe when the cell peaks. That split is what makes the modes usable.", 13, BODY)
+run(p2, "PC1 loads positively on every hour, so it ranks the level of demand. PC2\u2013PC4 peak on single hours (PC3/PC4 keep a 07:00 dip), so they describe when the cell peaks. That split is what makes the modes usable.", 13, BODY)
 
 # ================================================================== COLUMN 2
 x = CX[1]
