@@ -165,7 +165,7 @@ def fig_dispatch():
     clf = RandomForestClassifier(random_state=RS, n_estimators=100, max_depth=5).fit(Z4, y)
     p = clf.predict_proba(Z4)[:, 1]
 
-    fig, ax = plt.subplots(figsize=(172 * MM, 128 * MM))
+    fig, ax = plt.subplots(figsize=(172 * MM, 112 * MM))
     o = np.argsort(p)
     sc = ax.scatter(lng[o], lat[o], s=size[o], c=p[o], cmap="RdYlBu_r", vmin=0, vmax=1,
                     alpha=.95, linewidths=.7, edgecolors="white")

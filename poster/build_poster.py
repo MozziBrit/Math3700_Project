@@ -184,29 +184,34 @@ body(tf, [
 
 slide.shapes.add_picture(FIG + r"\f_hourly.png", Mm(x), Mm(310), width=Mm(CW))
 _, tf, p = text(x, 354, CW, 8)
-run(p, "Fig. 1 \u2014 share of morning trips by start hour", 12, GREY, False, True)
+run(p, "Fig. 1 \u2014 share of morning trips by start hour.", 12, GREY, False, True)
 
-y = section(x, 366, "3", "Sparse PCA")
-slide.shapes.add_picture(FIG + r"\f_formula.png", Mm(x), Mm(389), width=Mm(CW))
-_, tf, p = text(x, 422, CW, 52)
+_, tf, p = text(x, 362, CW, 12, spacing=1.04)
+body(tf, [
+    ("b", "08:00 alone carries 45% of morning trips; 06:00 carries 8%."),
+], size=12, spacing=1.04, gap_after=2)
+
+y = section(x, 372, "3", "Sparse PCA")
+slide.shapes.add_picture(FIG + r"\f_formula.png", Mm(x), Mm(395), width=Mm(CW))
+_, tf, p = text(x, 428, CW, 52)
 body(tf, [
     ("b", "\u03b1 = 0 is dense PCA; large \u03b1 leaves one hour per component and the multivariate shape is lost."),
     ("b", "\u03b1 = 0.01 sits at the knee (Fig. 2): 2.25 non-zero loadings per component, and two components still reconstruct 88% of the profile."),
     ("b", "Solver: scikit-learn SparsePCA \u2014 L1 on the loadings, unit-norm components; ten seeds give identical loadings."),
 ], size=15.5, spacing=1.05, gap_after=2.5)
 
-y = section(x, 480, "4", "How much sparsity?")
-slide.shapes.add_picture(FIG + r"\f_alpha.png", Mm(x), Mm(502), width=Mm(CW))
-_, tf, p = text(x, 624, CW, 8, spacing=1.02)
+y = section(x, 486, "4", "How much sparsity?")
+slide.shapes.add_picture(FIG + r"\f_alpha.png", Mm(x), Mm(508), width=Mm(CW))
+_, tf, p = text(x, 630, CW, 8, spacing=1.02)
 run(p, "Fig. 2 \u2014 sparsity against fidelity.", 12, GREY, False, True)
 
-_, tf, p = text(x, 633, CW, 30, spacing=1.04)
+_, tf, p = text(x, 639, CW, 30, spacing=1.04)
 body(tf, [
     ("b", "Teal (left axis): mean non-zero loadings per component. Orange (right): R\u00b2 of the two-component reconstruction."),
     ("b", "The knee is at \u03b1 = 0.01; by \u03b1 = 0.05 every component is a single hour \u2014 the multivariate shape is gone."),
 ], size=12.5, spacing=1.04, gap_after=2)
 
-bx, by, bw, bh = x, 664, CW, 48
+bx, by, bw, bh = x, 670, CW, 48
 rect(bx, by, bw, bh, fill=PALE)
 rect(bx, by, 2.2, bh, fill=TEAL)
 _, tf, p = text(bx + 7, by + 6, bw - 13, bh - 10, spacing=1.05)
@@ -308,8 +313,14 @@ y = section(x, 380, "8", "From score to route")
 _, tf, p = text(x, y, CW, 26, spacing=1.04)
 run(p, "The ranking uses only the four hourly counts already collected: take the top cells of each mode before its peak \u2014 a dispatch list, not a forecast.", 13.5, BODY)
 slide.shapes.add_picture(FIG + r"\f_dispatch.png", Mm(x), Mm(421), width=Mm(CW))
-_, tf, p = text(x, 553, CW, 14, spacing=1.03)
-run(p, "Fig. 6 \u2014 predicted probability of a top-30% cell. The dashed box (118.10\u2013118.15) concentrates risk; probabilities are in-sample, read as a ranking aid.", 12, GREY, False, True)
+_, tf, p = text(x, 537, CW, 10, spacing=1.03)
+run(p, "Fig. 6 \u2014 predicted probability that a cell is in the top 30% of morning demand.", 12, GREY, False, True)
+
+_, tf, p = text(x, 547, CW, 24, spacing=1.04)
+body(tf, [
+    ("b", "Colour = predicted probability; dot size = mean daily departures. The 118.10\u2013118.15 corridor (dashed box) holds the strongest cells."),
+    ("b", "Probabilities are in-sample \u2014 read them as a ranking aid for dispatch, not a forecast."),
+], size=12, spacing=1.04, gap_after=2)
 
 y = section(x, 578, "9", "Conclusion and limitations")
 _, tf, p = text(x, y, CW, 40, spacing=1.06)
