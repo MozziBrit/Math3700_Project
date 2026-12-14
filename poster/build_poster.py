@@ -165,14 +165,14 @@ def qblock(qy, tag, head, detail=""):
     _, tf, p = text(x, qy + 2.7, 13, 8, align=PP_ALIGN.CENTER)
     run(p, tag, 9.5, WHITE, True)
     _, tf, p = text(x + 17, qy - 1.2, CW - 17, 10)
-    run(p, head, 16.5, NAVY, True)
+    run(p, head, 15, NAVY, True)
     if detail:
         _, tf, p = text(x + 17, qy + 8.6, CW - 17, 24, spacing=1.08)
         run(p, detail, 14, BODY)
 
 
-qblock(190, "Q1", "Interpretability \u2014 can the profile be read?")
-qblock(216, "Q2", "Applicability \u2014 can it predict and dispatch?")
+qblock(190, "Q1", "Can sparse PCA interpret the data where dense PCA cannot?")
+qblock(216, "Q2", "Can it output a dispatch distribution to support decisions?")
 
 y = section(x, 242, "2", "Data and design")
 _, tf, p = text(x, y, CW, 52)
@@ -324,27 +324,23 @@ body(tf, [
 
 y = section(x, 578, "9", "Conclusion and limitations")
 _, tf, p = text(x, y, CW, 40, spacing=1.06)
-run(p, "Six learners on the raw, dense and sparse representations, one 5-fold split: sparse never trails dense by more than 0.024 F1, and the raw profile is the ceiling (0.976) \u2014 sparsity buys legibility, not accuracy. The classifier on the sparse basis catches 81 of 86 high-demand cells (97.2%), and all eight errors sit within 26 departures of the 172 cut.", 14.5, INK)
+run(p, "Q1 \u2014 Interpretability. ", 14.5, NAVY, True)
+run(p, "Dense PCA keeps all 16 loadings non-zero, so no component can be named. At \u03b1 = 0.01, 7 of 16 are exactly zero and the four components read as a level axis plus three hour-peaked modes; two components reconstruct 88% of the profile.", 14.5, INK)
 
-_, tf, p = text(x, 636, 100, 7)
-run(p, "BENEFITS", 9.5, LGREY, True, spc="90")
-_, tf, p = text(x, 645, CW, 26)
-body(tf, [
-    ("b", "No new data \u2014 the inputs are the four hourly counts already logged."),
-    ("b", "Readable \u2014 every sparse axis is an hour; 76% of the forest\u2019s splits land on the level axis."),
-    ("b", "Actionable \u2014 ranks the top cells of each mode before its peak (Fig. 6)."),
-], size=12, spacing=1.02, gap_after=2)
+_, tf, p = text(x, 630, CW, 40, spacing=1.06)
+run(p, "Q2 \u2014 Dispatch. ", 14.5, NAVY, True)
+run(p, "Six learners on three representations, one 5-fold split: sparse matches dense within 0.024 F1 \u2014 the raw profile is the ceiling (0.976). On the sparse basis the classifier catches 81 of 86 high-demand cells (97.2%), with all eight errors within 26 departures of the 172 cut. Its probability map ranks cells so the top cells of each mode can be rebalanced before the peak.", 14.5, INK)
 
-_, tf, p = text(x, 671, 100, 7)
+_, tf, p = text(x, 670, 100, 7)
 run(p, "LIMITATIONS", 9.5, LGREY, True, spc="90")
-_, tf, p = text(x, 680, CW, 30)
+_, tf, p = text(x, 679, CW, 30)
 body(tf, [
     ("b", "The label is built from the same four hours as the features: this tests whether the representation carries information, not forecast skill on a new day."),
     ("b", "Features are fitted once, before cross-validation (mild optimism), and every learner keeps fixed defaults; nested CV with tuning is the fix."),
     ("b", "Five weekdays, one city, one season; no weather, events or dock capacity. Sparse PCA is non-convex, though ten seeds agree here."),
 ], size=12, spacing=1.0, gap_after=2)
 
-bx, by, bw, bh = x, 716, CW, 24
+bx, by, bw, bh = x, 716, CW, 22
 rect(bx, by, bw, bh, fill=NAVY)
 _, tf, p = text(bx + 8, by, bw - 15, bh, spacing=1.05)
 tf.vertical_anchor = MSO_ANCHOR.MIDDLE
