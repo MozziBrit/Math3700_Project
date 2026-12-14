@@ -197,26 +197,42 @@ body(tf, [
 
 y = section(x, 480, "4", "How much sparsity?")
 slide.shapes.add_picture(FIG + r"\f_alpha.png", Mm(x), Mm(502), width=Mm(CW))
-_, tf, p = text(x, 624, CW, 14, spacing=1.02)
-run(p, "Fig. 2 \u2014 sparsity against fidelity: teal = mean non-zero loadings per component (left axis), orange = R\u00b2 of the two-component reconstruction (right axis). By \u03b1 = 0.05 every component is a single hour.", 12, GREY, False, True)
+_, tf, p = text(x, 624, CW, 8, spacing=1.02)
+run(p, "Fig. 2 \u2014 sparsity against fidelity.", 12, GREY, False, True)
 
-bx, by, bw, bh = x, 640, CW, 56
+_, tf, p = text(x, 633, CW, 30, spacing=1.04)
+body(tf, [
+    ("b", "Teal (left axis): mean non-zero loadings per component. Orange (right): R\u00b2 of the two-component reconstruction."),
+    ("b", "The knee is at \u03b1 = 0.01; by \u03b1 = 0.05 every component is a single hour \u2014 the multivariate shape is gone."),
+], size=12.5, spacing=1.04, gap_after=2)
+
+bx, by, bw, bh = x, 664, CW, 48
 rect(bx, by, bw, bh, fill=PALE)
 rect(bx, by, 2.2, bh, fill=TEAL)
-_, tf, p = text(bx + 7, by + 7, bw - 13, bh - 12, spacing=1.1)
-tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+_, tf, p = text(bx + 7, by + 6, bw - 13, bh - 10, spacing=1.05)
 run(p, "One axis for size, three for shape.", 15, NAVY, True)
-p2 = para(tf); p2.line_spacing = 1.1
-run(p2, "PC1 loads positively on every hour, so it ranks the level of demand. PC2\u2013PC4 peak on single hours (PC3/PC4 keep a 07:00 dip), so they describe when the cell peaks. That split is what makes the modes usable.", 13, BODY)
+p2 = para(tf); p2.line_spacing = 1.05; bullet(p2)
+run(p2, "PC1 loads positively on every hour \u2014 it ranks the level of demand.", 12.5, BODY)
+p3 = para(tf); p3.line_spacing = 1.05; bullet(p3)
+run(p3, "PC2\u2013PC4 peak on single hours (PC3/PC4 keep a 07:00 dip) \u2014 they describe when the cell peaks.", 12.5, BODY)
+p4 = para(tf); p4.line_spacing = 1.05; bullet(p4)
+run(p4, "That split is what makes the modes usable.", 12.5, BODY)
 
 # ================================================================== COLUMN 2
 x = CX[1]
 y = section(x, TOP, "5", "Four nameable modes")
 slide.shapes.add_picture(FIG + r"\f_loadings.png", Mm(x), Mm(y + 1), width=Mm(CW))
-_, tf, p = text(x, 277, CW, 20, spacing=1.04)
-run(p, "Fig. 3 \u2014 dense (left) vs sparse (right); each cell = one loading (red +, blue \u2212, white = 0). Seven of sixteen are exactly zero; PC2\u2013PC4 peak on 06:00, 09:00 and 08:00 (PC3/PC4 keep a 07:00 dip); PC1 becomes the level axis.", 12, GREY, False, True)
+_, tf, p = text(x, 277, CW, 8, spacing=1.04)
+run(p, "Fig. 3 \u2014 dense (left) vs sparse (right) loadings.", 12, GREY, False, True)
 
-TY = 300
+_, tf, p = text(x, 286, CW, 30, spacing=1.04)
+body(tf, [
+    ("b", "Each cell = one loading: red positive, blue negative, white exactly zero."),
+    ("b", "Dense: all 16 non-zero \u2014 every component mixes all four hours, so none can be named."),
+    ("b", "Sparse: 7 of 16 zero \u2014 PC1 is the level axis; PC2\u2013PC4 peak on 06:00, 09:00, 08:00 (PC3/PC4 keep a 07:00 dip)."),
+], size=12.5, spacing=1.04, gap_after=2)
+
+TY = 320
 cols = [x, x + 50, x + 115, x + 143]
 widths = [50, 65, 28, 29]
 for cx_, cw_, h, al in zip(cols, widths, ["Mode", "Loads on", "Cells", "Trips/day"],
@@ -246,31 +262,31 @@ rect(x, ry - 1.3, CW, 0.4, fill=RULE)
 _, tf, p = text(x, ry + 1.5, CW, 8)
 run(p, "Cells assigned to the dominant of PC2\u2013PC4; trips/day = mean over cells in that mode.", 11, GREY, False, True)
 
-y = section(x, 374, "6", "Where the modes sit")
+y = section(x, 392, "6", "Where the modes sit")
 slide.shapes.add_picture(FIG + r"\f_map.png", Mm(x), Mm(y + 1), width=Mm(CW))
-_, tf, p = text(x, 546, CW, 9)
+_, tf, p = text(x, 564, CW, 9)
 run(p, "Fig. 4 \u2014 colour = dominant mode (one of PC2\u2013PC4); dot area \u221d mean daily departures.", 12, GREY, False, True)
 
-bx, by, bw, bh = x, 558, CW, 68
+bx, by, bw, bh = x, 576, CW, 68
 rect(bx, by, bw, bh, fill=PALE)
 rect(bx, by, 2.2, bh, fill=AMBER)
-_, tf, p = text(bx + 7, by + 7, bw - 13, bh - 12, spacing=1.1)
-tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+_, tf, p = text(bx + 7, by + 6, bw - 13, bh - 10, spacing=1.05)
 run(p, "Smooth in score, mixed in label.", 15, NAVY, True)
-p2 = para(tf); p2.line_spacing = 1.1
-run(p2, "Moran\u2019s I on the mode scores is 0.17\u20130.35 (p < 0.001): timing varies smoothly in space. Yet only 44% of adjacent cells share a mode label (42% expected, p = 0.15) \u2014 the modes are interleaved, not zoned.", 13, BODY)
-p3 = para(tf); p3.line_spacing = 1.1
-p3.space_before = Pt(3)
-run(p3, "A district-level plan averages over cells that peak at different hours; a cell-level plan does not.", 13, INK, True)
+p2 = para(tf); p2.line_spacing = 1.05; bullet(p2)
+run(p2, "Moran\u2019s I on the mode scores: 0.17\u20130.35 (p < 0.001) \u2014 timing varies smoothly in space.", 12.5, BODY)
+p3 = para(tf); p3.line_spacing = 1.05; bullet(p3)
+run(p3, "Only 44% of adjacent cells share a mode label (42% expected, p = 0.15) \u2014 the modes are interleaved, not zoned.", 12.5, BODY)
+p4 = para(tf); p4.line_spacing = 1.05; bullet(p4)
+run(p4, "A district-level plan averages over cells that peak at different hours; a cell-level plan does not.", 12.5, INK, True)
 
-_, tf, p = text(x, 634, 58, 8)
+_, tf, p = text(x, 652, 58, 8)
 run(p, "WHAT EACH MODE IMPLIES", 9.5, LGREY, True, spc="60")
-_, tf, p = text(x, 644, CW, 50, spacing=1.08)
-run(p, "Early-bird (144 cells) \u2014 stage bikes before 06:00.", 12.5, BODY)
-p2 = para(tf); p2.line_spacing = 1.08
-run(p2, "Late-morning (116) \u2014 hold the fleet until 09:00 instead of 07:00.", 12.5, BODY)
-p3 = para(tf); p3.line_spacing = 1.08
-run(p3, "Commuter (27) \u2014 concentrate everything on the 08:00 spike.", 12.5, BODY)
+_, tf, p = text(x, 662, CW, 50, spacing=1.08)
+body(tf, [
+    ("b", "Early-bird (144 cells) \u2014 stage bikes before 06:00."),
+    ("b", "Late-morning (116) \u2014 hold the fleet until 09:00 instead of 07:00."),
+    ("b", "Commuter (27) \u2014 concentrate everything on the 08:00 spike."),
+], size=12.5, spacing=1.08, gap_after=2)
 
 # ================================================================== COLUMN 3
 x = CX[2]
