@@ -172,8 +172,8 @@ def qblock(qy, tag, head, detail):
 
 qblock(187, "Q1", "Interpretation \u2014 can the profile be read?",
        "Dense PCA: 16 of 16 loadings non-zero, no component can be named. Sparse PCA: 7 of 16 are exactly zero; PC2\u2013PC4 each load on one hour, PC1 becomes the level axis.")
-qblock(226, "Q2", "Prediction \u2014 does the sparse basis still predict?",
-       "Six learners on the four modes, same 5-fold split (Fig. 5); the resulting probabilities rank cells for rebalancing (Fig. 6).")
+qblock(226, "Q2", "Application \u2014 can it predict and dispatch?",
+       "Same four modes: predict the high-demand cells (Fig. 5), then rank them for rebalancing (Fig. 6).")
 
 _, tf, p = text(x, 258, CW, 20, spacing=1.05)
 run(p, "Same 287 cells, same 5-fold split, same label \u2014 only the representation changes.", 12.5, GREY, False, True)
