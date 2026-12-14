@@ -173,7 +173,7 @@ def qblock(qy, tag, head, detail):
 qblock(187, "Q1", "Interpretation \u2014 can the profile be read?",
        "Dense PCA: 16 of 16 loadings non-zero, no component can be named. Sparse PCA: 7 of 16 are exactly zero; PC2\u2013PC4 each load on one hour, PC1 becomes the level axis.")
 qblock(226, "Q2", "Use \u2014 does it survive into decisions?",
-       "The two decisions an operator actually makes: flag high-demand cells (\u00a77) and rank where to dispatch (\u00a78).")
+       "Two jobs: flag the cells with the highest demand (Fig. 5), then rank them for rebalancing (Fig. 6).")
 
 _, tf, p = text(x, 258, CW, 20, spacing=1.05)
 run(p, "Same 287 cells, same 5-fold split, same label \u2014 only the representation changes.", 12.5, GREY, False, True)
@@ -294,7 +294,7 @@ body(tf, [
 
 y = section(x, 380, "8", "From score to route")
 _, tf, p = text(x, y, CW, 26, spacing=1.04)
-run(p, "The ranking uses only the four hourly counts an operator already collects: crews take the top cells of each mode before its peak \u2014 a dispatch list, not a forecast.", 13.5, BODY)
+run(p, "The ranking uses only the four hourly counts already collected: take the top cells of each mode before its peak \u2014 a dispatch list, not a forecast.", 13.5, BODY)
 slide.shapes.add_picture(FIG + r"\f_dispatch.png", Mm(x), Mm(421), width=Mm(CW))
 _, tf, p = text(x, 553, CW, 14, spacing=1.03)
 run(p, "Fig. 6 \u2014 predicted probability of a top-30% cell. The dashed box (118.10\u2013118.15) concentrates risk; probabilities are in-sample, read as a ranking aid.", 12, GREY, False, True)
