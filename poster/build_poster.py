@@ -171,7 +171,7 @@ def qblock(qy, tag, head, detail):
 
 
 qblock(187, "Q1", "Interpretability \u2014 can the profile be read?",
-       "Dense PCA: 16 of 16 loadings non-zero, no component can be named. Sparse PCA: 7 of 16 are exactly zero; PC2\u2013PC4 each load on one hour, PC1 becomes the level axis.")
+       "Dense PCA: 16 of 16 loadings non-zero, no component can be named. Sparse PCA: 7 of 16 are exactly zero; each of PC2\u2013PC4 peaks at one hour (06:00, 09:00, 08:00), PC1 becomes the level axis.")
 qblock(226, "Q2", "Applicability \u2014 can it predict and dispatch?",
        "Same four modes: predict the high-demand cells (Fig. 5), then rank them for rebalancing (Fig. 6).")
 
@@ -218,7 +218,7 @@ x = CX[1]
 y = section(x, TOP, "5", "Four nameable modes")
 slide.shapes.add_picture(FIG + r"\f_loadings.png", Mm(x), Mm(y + 1), width=Mm(CW))
 _, tf, p = text(x, 277, CW, 20, spacing=1.04)
-run(p, "Fig. 3 \u2014 the same four components, dense (left) and sparse (right). Seven of sixteen loadings are exactly zero; PC2\u2013PC4 each point at one hour and PC1 becomes the level axis.", 12, GREY, False, True)
+run(p, "Fig. 3 \u2014 the same four components, dense (left) and sparse (right). Seven of sixteen loadings are exactly zero; PC2\u2013PC4 peak on 06:00, 09:00 and 08:00 (PC3/PC4 keep a 07:00 dip), and PC1 becomes the level axis.", 12, GREY, False, True)
 
 TY = 300
 cols = [x, x + 50, x + 115, x + 143]
